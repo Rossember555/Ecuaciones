@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDO Visualizer — Ecuaciones Diferenciales Ordinarias</title>
+  <meta name="description"
+    content="Herramienta educativa interactiva para visualizar campos de pendientes y curvas solución de ecuaciones diferenciales ordinarias.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="stars-bg"></div>
+
+  <header id="app-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="logo-icon">∂</div>
+        <div>
+          <h1>EDO Visualizer</h1>
+          <p class="subtitle">Ecuaciones Diferenciales Ordinarias</p>
+        </div>
+      </div>
+    </div>
+    <nav id="main-nav">
+      <button class="nav-tab active" data-tab="teoria">
+        <span class="tab-icon">📘</span> Teoría y Conceptos
+      </button>
+      <button class="nav-tab" data-tab="orden-superior">
+        <span class="tab-icon">📐</span> EDOs Orden Superior
+      </button>
+      <button class="nav-tab" data-tab="campo">
+        <span class="tab-icon">🧭</span> EDO Escalar
+      </button>
+      <button class="nav-tab" data-tab="sistemas">
+        <span class="tab-icon">🔄</span> Sistemas de EDOs
+      </button>
+      <button class="nav-tab" data-tab="aplicaciones">
+        <span class="tab-icon">⚙️</span> Aplicaciones
+      </button>
+      <button class="nav-tab" data-tab="apps-sistemas">
+        <span class="tab-icon">🔬</span> Apps Sistemas
+      </button>
+      <button class="nav-tab" data-tab="laplace">
+        <span class="tab-icon">🔁</span> Transformada de Laplace
+      </button>
+    </nav>
+  </header>
+
+  <main id="app-main">
+    <!-- TAB: TEORÍA -->
+    <section id="tab-teoria" class="tab-content active">
+      <div class="theory-container">
+        <div class="theory-card">
+          <h2>¿Qué es una Ecuación Diferencial Ordinaria?</h2>
+          <p>Una <strong>ecuación diferencial ordinaria (EDO)</strong> es una ecuación que relaciona una función
+            desconocida \( y(x) \) con sus derivadas. La forma general de una EDO de primer orden es:</p>
+          <div class="math-block">\[ \frac{dy}{dx} = f(x, y) \]</div>
+          <p>Donde \( f(x, y) \) es una función conocida que determina la pendiente de la solución en cada punto del
+            plano.</p>
+        </div>
+
+        <div class="theory-card">
+          <h2>Campo de Pendientes (Slope Field)</h2>
+          <p>Un <strong>campo de pendientes</strong> es una representación gráfica donde en cada punto \((x, y)\) del
+            plano se dibuja un pequeño segmento con pendiente \( f(x, y) \). Esto nos permite visualizar el
+            comportamiento de las soluciones sin resolver la ecuación.</p>
+          <div class="math-block">\[ \text{Pendiente en } (x_0, y_0) = f(x_0, y_0) \]</div>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>🔹 Interpretación Geométrica</h4>
+              <p>Cada segmento indica la dirección que tomaría una curva solución al pasar por ese punto.</p>
+            </div>
+            <div class="concept-item">
+              <h4>🔹 Curvas Solución</h4>
+              <p>Son curvas que en cada punto son tangentes a los segmentos del campo de pendientes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <h2>Clasificación de EDOs</h2>
+          <div class="classification-grid">
+            <div class="class-item">
+              <h4>Separables</h4>
+              <div class="math-block">\[ \frac{dy}{dx} = g(x) \cdot h(y) \]</div>
+              <p>Se pueden separar las variables \(x\) e \(y\) en cada lado de la ecuación.</p>
+            </div>
+            <div class="class-item">
+              <h4>Lineales</h4>
+              <div class="math-block">\[ \frac{dy}{dx} + P(x)y = Q(x) \]</div>
+              <p>La función desconocida y su derivada aparecen de forma lineal.</p>
+            </div>
+            <div class="class-item">
+              <h4>Exactas</h4>
+              <div class="math-block">\[ M(x,y)dx + N(x,y)dy = 0 \]</div>
+              <p>Donde \(\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}\).</p>
+            </div>
+            <div class="class-item">
+              <h4>Homogéneas</h4>
+              <div class="math-block">\[ \frac{dy}{dx} = F\!\left(\frac{y}{x}\right) \]</div>
+              <p>Se pueden transformar con la sustitución \( v = y/x \).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO PASO A PASO: SEPARABLE -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo Paso a Paso: EDO Separable</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Resolver la ecuación diferencial con condición inicial:</p>
+            <div class="math-block">\[ \frac{dy}{dx} = xy, \quad y(0) = 2 \]</div>
+          </div>
+
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Identificar que es separable</h4>
+                <p>Escribimos \( f(x,y) = x \cdot y \). Se puede expresar como producto de una función de \(x\) por una
+                  función de \(y\):</p>
+                <div class="math-block">\[ \frac{dy}{dx} = \underbrace{x}_{g(x)} \cdot \underbrace{y}_{h(y)} \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Separar variables</h4>
+                <p>Llevamos \(y\) al lado izquierdo y \(dx\) al derecho:</p>
+                <div class="math-block">\[ \frac{dy}{y} = x\, dx \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Integrar ambos lados</h4>
+                <div class="math-block">\[ \int \frac{dy}{y} = \int x\, dx \]</div>
+                <div class="math-block">\[ \ln|y| = \frac{x^2}{2} + C_1 \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Despejar \(y\)</h4>
+                <p>Aplicamos exponencial a ambos lados:</p>
+                <div class="math-block">\[ |y| = e^{x^2/2 + C_1} = e^{C_1} \cdot e^{x^2/2} \]</div>
+                <p>Renombrando \( C = \pm e^{C_1} \):</p>
+                <div class="math-block">\[ y = C \cdot e^{x^2/2} \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <h4>Aplicar condición inicial \(y(0) = 2\)</h4>
+                <div class="math-block">\[ 2 = C \cdot e^{0} = C \implies C = 2 \]</div>
+              </div>
+            </div>
+
+            <div class="step-item step-final">
+              <div class="step-number">✓</div>
+              <div class="step-content">
+                <h4>Solución final</h4>
+                <div class="math-block">\[ \boxed{y = 2e^{x^2/2}} \]</div>
+                <p>💡 <em>Pruébalo en la app: ingresa <code>x*y</code> en el campo de pendientes y haz clic en (0,
+                    2).</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO PASO A PASO: LINEAL -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo Paso a Paso: EDO Lineal</h2>
+          <div class="theorem-box"
+            style="border-left-color: #00d4ff; background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.25);">
+            <h4 style="color:#00d4ff;">Problema</h4>
+            <p>Resolver la ecuación diferencial:</p>
+            <div class="math-block">\[ \frac{dy}{dx} + 2y = 4x, \quad y(0) = 1 \]</div>
+          </div>
+
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Identificar \(P(x)\) y \(Q(x)\)</h4>
+                <p>La forma estándar es \( y' + P(x)y = Q(x) \). Comparando:</p>
+                <div class="math-block">\[ P(x) = 2, \quad Q(x) = 4x \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Calcular el factor integrante \(\mu(x)\)</h4>
+                <div class="math-block">\[ \mu(x) = e^{\int P(x)\,dx} = e^{\int 2\,dx} = e^{2x} \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Multiplicar toda la ecuación por \(\mu(x)\)</h4>
+                <div class="math-block">\[ e^{2x} \frac{dy}{dx} + 2e^{2x} y = 4x \cdot e^{2x} \]</div>
+                <p>El lado izquierdo es la derivada de un producto:</p>
+                <div class="math-block">\[ \frac{d}{dx}\left[ y \cdot e^{2x} \right] = 4x \cdot e^{2x} \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Integrar ambos lados</h4>
+                <div class="math-block">\[ y \cdot e^{2x} = \int 4x \cdot e^{2x}\,dx \]</div>
+                <p>Resolvemos la integral por partes (\(u = 4x\), \(dv = e^{2x}dx\)):</p>
+                <div class="math-block">\[ \int 4x \cdot e^{2x}\,dx = 4x \cdot \frac{e^{2x}}{2} - \int 4 \cdot
+                  \frac{e^{2x}}{2}\,dx = 2xe^{2x} - e^{2x} + C \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <h4>Despejar \(y\)</h4>
+                <div class="math-block">\[ y \cdot e^{2x} = 2xe^{2x} - e^{2x} + C \]</div>
+                <div class="math-block">\[ y = 2x - 1 + Ce^{-2x} \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">6</div>
+              <div class="step-content">
+                <h4>Aplicar condición inicial \(y(0) = 1\)</h4>
+                <div class="math-block">\[ 1 = 0 - 1 + C \implies C = 2 \]</div>
+              </div>
+            </div>
+
+            <div class="step-item step-final">
+              <div class="step-number">✓</div>
+              <div class="step-content">
+                <h4>Solución final</h4>
+                <div class="math-block">\[ \boxed{y = 2x - 1 + 2e^{-2x}} \]</div>
+                <p>💡 <em>Pruébalo en la app: ingresa <code>4*x - 2*y</code> (equivalente a \(4x - 2y\)) y haz clic en
+                    (0, 1).</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO PASO A PASO: EXACTA -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo Paso a Paso: EDO Exacta</h2>
+          <div class="theorem-box"
+            style="border-left-color: #f59e0b; background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.25);">
+            <h4 style="color:#f59e0b;">Problema</h4>
+            <p>Resolver la ecuación diferencial:</p>
+            <div class="math-block">\[ (2xy + 3)\,dx + (x^2 + 4y)\,dy = 0 \]</div>
+          </div>
+
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Identificar \(M\) y \(N\)</h4>
+                <div class="math-block">\[ M(x,y) = 2xy + 3, \quad N(x,y) = x^2 + 4y \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Verificar la condición de exactitud</h4>
+                <div class="math-block">\[ \frac{\partial M}{\partial y} = 2x, \quad \frac{\partial N}{\partial x} = 2x
+                  \]</div>
+                <p>Como \(\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}\), ¡la ecuación <strong>sí es
+                    exacta!</strong> ✅</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Hallar \(F(x,y)\) tal que \(\frac{\partial F}{\partial x} = M\)</h4>
+                <p>Integramos \(M\) respecto a \(x\):</p>
+                <div class="math-block">\[ F(x,y) = \int (2xy + 3)\,dx = x^2 y + 3x + g(y) \]</div>
+                <p>Donde \(g(y)\) es una función arbitraria de \(y\) (la "constante" de integración).</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Determinar \(g(y)\) usando \(\frac{\partial F}{\partial y} = N\)</h4>
+                <div class="math-block">\[ \frac{\partial F}{\partial y} = x^2 + g'(y) = x^2 + 4y \]</div>
+                <p>Por lo tanto:</p>
+                <div class="math-block">\[ g'(y) = 4y \implies g(y) = 2y^2 \]</div>
+              </div>
+            </div>
+
+            <div class="step-item step-final">
+              <div class="step-number">✓</div>
+              <div class="step-content">
+                <h4>Solución final</h4>
+                <p>La solución es \( F(x,y) = C \):</p>
+                <div class="math-block">\[ \boxed{x^2 y + 3x + 2y^2 = C} \]</div>
+                <p>Esta es una <strong>solución implícita</strong>. Define una familia de curvas en el plano \(xy\).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO PASO A PASO: HOMOGÉNEA -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo Paso a Paso: EDO Homogénea</h2>
+          <div class="theorem-box"
+            style="border-left-color: #ec4899; background: rgba(236,72,153,0.08); border-color: rgba(236,72,153,0.25);">
+            <h4 style="color:#ec4899;">Problema</h4>
+            <p>Resolver la ecuación diferencial:</p>
+            <div class="math-block">\[ \frac{dy}{dx} = \frac{x + y}{x}, \quad y(1) = 2 \]</div>
+          </div>
+
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Verificar que es homogénea</h4>
+                <p>Reescribimos el lado derecho:</p>
+                <div class="math-block">\[ \frac{dy}{dx} = \frac{x + y}{x} = 1 + \frac{y}{x} =
+                  F\!\left(\frac{y}{x}\right) \]</div>
+                <p>Depende solo de \(y/x\), así que es homogénea. ✅</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Sustitución \(v = y/x\), es decir \(y = vx\)</h4>
+                <p>Derivamos con regla del producto:</p>
+                <div class="math-block">\[ \frac{dy}{dx} = v + x\frac{dv}{dx} \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Sustituir en la ecuación original</h4>
+                <div class="math-block">\[ v + x\frac{dv}{dx} = 1 + v \]</div>
+                <p>Simplificando \(v\) en ambos lados:</p>
+                <div class="math-block">\[ x\frac{dv}{dx} = 1 \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Separar variables e integrar</h4>
+                <div class="math-block">\[ dv = \frac{dx}{x} \]</div>
+                <div class="math-block">\[ \int dv = \int \frac{dx}{x} \]</div>
+                <div class="math-block">\[ v = \ln|x| + C \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <h4>Regresar a la variable original \(y\)</h4>
+                <p>Recordando que \(v = y/x\):</p>
+                <div class="math-block">\[ \frac{y}{x} = \ln|x| + C \implies y = x\ln|x| + Cx \]</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">6</div>
+              <div class="step-content">
+                <h4>Aplicar condición inicial \(y(1) = 2\)</h4>
+                <div class="math-block">\[ 2 = 1 \cdot \ln(1) + C \cdot 1 = 0 + C \implies C = 2 \]</div>
+              </div>
+            </div>
+
+            <div class="step-item step-final">
+              <div class="step-number">✓</div>
+              <div class="step-content">
+                <h4>Solución final</h4>
+                <div class="math-block">\[ \boxed{y = x\ln|x| + 2x} \]</div>
+                <p>💡 <em>Pruébalo en la app: ingresa <code>(x+y)/x</code> y haz clic en (1, 2).</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <h2>Métodos Numéricos</h2>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>Método de Euler</h4>
+              <div class="math-block">\[ y_{n+1} = y_n + h \cdot f(x_n, y_n) \]</div>
+              <p>Aproximación de primer orden. Sencillo pero poco preciso.</p>
+            </div>
+            <div class="concept-item">
+              <h4>Runge-Kutta 4 (RK4)</h4>
+              <div class="math-block">\[ y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4) \]</div>
+              <p>Método de cuarto orden. Alta precisión, usado en esta app.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <h2>Teorema de Existencia y Unicidad</h2>
+          <div class="theorem-box">
+            <h4>Teorema de Picard-Lindelöf</h4>
+            <p>Si \( f(x, y) \) es continua en una región que contiene al punto \((x_0, y_0)\) y satisface la condición
+              de Lipschitz en \( y \), entonces el problema de valor inicial:</p>
+            <div class="math-block">\[ \frac{dy}{dx} = f(x,y), \quad y(x_0) = y_0 \]</div>
+            <p>tiene una <strong>solución única</strong> en un intervalo alrededor de \( x_0 \).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: EDOs DE ORDEN SUPERIOR -->
+    <section id="tab-orden-superior" class="tab-content">
+      <div class="theory-container">
+
+        <!-- INTRODUCCIÓN -->
+        <div class="theory-card">
+          <h2>📐 Ecuaciones Diferenciales de Orden Superior</h2>
+          <p>Una <strong>EDO lineal de orden \(n\)</strong> tiene la forma general:</p>
+          <div class="math-block">\[ a_n(x)\,y^{(n)} + a_{n-1}(x)\,y^{(n-1)} + \cdots + a_1(x)\,y' + a_0(x)\,y = g(x) \]
+          </div>
+          <p>Si \( g(x) = 0 \), la ecuación es <strong>homogénea</strong>. Si \( g(x) \ne 0 \), es <strong>no
+              homogénea</strong>.</p>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>🔹 Principio de Superposición</h4>
+              <p>Si \( y_1 \) e \( y_2 \) son soluciones de la ecuación homogénea, entonces \( c_1 y_1 + c_2 y_2 \)
+                también lo es para cualesquiera constantes \( c_1, c_2 \).</p>
+            </div>
+            <div class="concept-item">
+              <h4>🔹 Solución General</h4>
+              <p>Para la no homogénea: \( y = y_h + y_p \), donde \( y_h \) es la solución general homogénea e \( y_p \)
+                una solución particular.</p>
+            </div>
+          </div>
+          <div class="theorem-box"
+            style="border-left-color: #FFCE00; background: rgba(255,206,0,0.06); border-color: rgba(255,206,0,0.2);">
+            <h4 style="color: #FFCE00;">Wronskiano</h4>
+            <p>Un conjunto \(\{y_1, y_2, \ldots, y_n\}\) es linealmente independiente si y solo si:</p>
+            <div class="math-block">\[ W(y_1, y_2, \ldots, y_n) = \begin{vmatrix} y_1 & y_2 & \cdots & y_n \\ y_1' &
+              y_2' & \cdots & y_n' \\ \vdots & \vdots & \ddots & \vdots \\ y_1^{(n-1)} & y_2^{(n-1)} & \cdots &
+              y_n^{(n-1)} \end{vmatrix} \ne 0 \]</div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 1: COEFICIENTES CONSTANTES -->
+        <!-- ========================================== -->
+        <div class="theory-card">
+          <h2>⚡ Ecuaciones Lineales Homogéneas con Coeficientes Constantes</h2>
+          <p>Consideramos ecuaciones de la forma:</p>
+          <div class="math-block">\[ a_n y^{(n)} + a_{n-1} y^{(n-1)} + \cdots + a_1 y' + a_0 y = 0 \]</div>
+          <p>donde los coeficientes \( a_0, a_1, \ldots, a_n \) son constantes. Para segundo orden:</p>
+          <div class="math-block">\[ ay'' + by' + cy = 0 \]</div>
+          <p>Se propone la solución \( y = e^{rx} \). Sustituyendo, se obtiene la <strong>ecuación
+              característica</strong>:</p>
+          <div class="math-block">\[ ar^2 + br + c = 0 \]</div>
+          <p>La naturaleza de las raíces determina la solución:</p>
+
+          <div class="classification-grid">
+            <div class="class-item">
+              <h4>Caso 1: Raíces reales distintas</h4>
+              <p>Si \( r_1 \ne r_2 \) son reales:</p>
+              <div class="math-block">\[ y = c_1 e^{r_1 x} + c_2 e^{r_2 x} \]</div>
+            </div>
+            <div class="class-item">
+              <h4>Caso 2: Raíces reales repetidas</h4>
+              <p>Si \( r_1 = r_2 = r \):</p>
+              <div class="math-block">\[ y = (c_1 + c_2 x)\, e^{rx} \]</div>
+            </div>
+            <div class="class-item">
+              <h4>Caso 3: Raíces complejas conjugadas</h4>
+              <p>Si \( r = \alpha \pm \beta i \):</p>
+              <div class="math-block">\[ y = e^{\alpha x}(c_1 \cos \beta x + c_2 \sin \beta x) \]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO: CASO 1 -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Raíces Reales Distintas</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Resolver:</p>
+            <div class="math-block">\[ y'' - 5y' + 6y = 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Ecuación característica</h4>
+                <div class="math-block">\[ r^2 - 5r + 6 = 0 \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Factorizar</h4>
+                <div class="math-block">\[ (r - 2)(r - 3) = 0 \implies r_1 = 2, \quad r_2 = 3 \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Solución general</h4>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y = c_1 e^{2x} + c_2 e^{3x}} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO: CASO 2 -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Raíces Repetidas</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <div class="math-block">\[ y'' - 4y' + 4y = 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Ecuación característica</h4>
+                <div class="math-block">\[ r^2 - 4r + 4 = 0 \implies (r-2)^2 = 0 \implies r = 2 \text{ (doble)} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Solución general</h4>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y = (c_1 + c_2 x)\, e^{2x}} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO: CASO 3 -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Raíces Complejas</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <div class="math-block">\[ y'' + 2y' + 5y = 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Ecuación característica</h4>
+                <div class="math-block">\[ r^2 + 2r + 5 = 0 \]</div>
+                <p>Usando la fórmula general:</p>
+                <div class="math-block">\[ r = \frac{-2 \pm \sqrt{4 - 20}}{2} = \frac{-2 \pm \sqrt{-16}}{2} = -1 \pm 2i
+                  \]</div>
+                <p>Entonces \( \alpha = -1 \), \( \beta = 2 \).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Solución general</h4>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y = e^{-x}(c_1 \cos 2x + c_2 \sin 2x)} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXTENSIÓN A ORDEN n -->
+        <div class="theory-card">
+          <h2>🔢 Extensión a Orden \(n\)</h2>
+          <p>Para la ecuación de orden \(n\) con coeficientes constantes:</p>
+          <div class="math-block">\[ a_n r^n + a_{n-1} r^{n-1} + \cdots + a_1 r + a_0 = 0 \]</div>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>Raíz real de multiplicidad \(k\)</h4>
+              <p>Contribuye: \( (c_1 + c_2 x + \cdots + c_k x^{k-1})e^{rx} \)</p>
+            </div>
+            <div class="concept-item">
+              <h4>Par complejo de multiplicidad \(k\)</h4>
+              <p>Contribuye: \( e^{\alpha x}\sum_{j=0}^{k-1}x^j(A_j\cos\beta x + B_j\sin\beta x) \)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN: COEFICIENTES INDETERMINADOS -->
+        <!-- ========================================== -->
+        <div class="theory-card">
+          <h2>🎯 Método de Coeficientes Indeterminados</h2>
+          <p>Este método permite encontrar una <strong>solución particular</strong> \( y_p \) de una ecuación no
+            homogénea con <strong>coeficientes constantes</strong>:</p>
+          <div class="math-block">\[ a_n y^{(n)} + a_{n-1} y^{(n-1)} + \cdots + a_1 y' + a_0 y = g(x) \]</div>
+          <p>La idea central es <em>proponer</em> ("adivinar") la forma de \( y_p \) basándose en la forma de \( g(x)
+            \), dejando ciertos coeficientes sin determinar que luego se calculan al sustituir \( y_p \) en la EDO.</p>
+
+          <div class="theorem-box"
+            style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+            <h4 style="color: #C8FF01;">⚠️ Requisitos del Método</h4>
+            <ul style="margin: 0.5rem 0; padding-left: 1.2rem; color: rgba(255,255,255,0.85);">
+              <li>La ecuación debe tener <strong>coeficientes constantes</strong>.</li>
+              <li>La función \( g(x) \) debe ser de un tipo específico: polinomio, exponencial, seno, coseno, o
+                combinaciones de estos.</li>
+              <li>No funciona para funciones como \( \sec x \), \( \tan x \), \( \ln x \), \( \frac{1}{x} \), etc. Para
+                esos casos usar <strong>Variación de Parámetros</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TABLA DE PROPUESTAS -->
+        <div class="theory-card">
+          <h2>📋 Tabla de Propuestas para \( y_p \)</h2>
+          <p>Según la forma de \( g(x) \), se propone la siguiente forma para \( y_p \):</p>
+          <div class="laplace-table-wrap">
+            <table class="laplace-table">
+              <thead>
+                <tr>
+                  <th>Forma de \( g(x) \)</th>
+                  <th>Propuesta para \( y_p \)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>\( k \) (constante)</td>
+                  <td>\( A \)</td>
+                </tr>
+                <tr>
+                  <td>\( kx + m \) (polinomio grado 1)</td>
+                  <td>\( Ax + B \)</td>
+                </tr>
+                <tr>
+                  <td>\( kx^2 + \cdots \) (polinomio grado \(n\))</td>
+                  <td>\( A_n x^n + A_{n-1} x^{n-1} + \cdots + A_1 x + A_0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( ke^{\alpha x} \)</td>
+                  <td>\( Ae^{\alpha x} \)</td>
+                </tr>
+                <tr>
+                  <td>\( k\cos(\beta x) \) o \( k\sin(\beta x) \)</td>
+                  <td>\( A\cos(\beta x) + B\sin(\beta x) \)</td>
+                </tr>
+                <tr>
+                  <td>\( ke^{\alpha x}\cos(\beta x) \) o \( ke^{\alpha x}\sin(\beta x) \)</td>
+                  <td>\( e^{\alpha x}(A\cos\beta x + B\sin\beta x) \)</td>
+                </tr>
+                <tr>
+                  <td>\( (a_n x^n + \cdots + a_0)e^{\alpha x} \)</td>
+                  <td>\( (A_n x^n + \cdots + A_0)e^{\alpha x} \)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REGLA DE MODIFICACIÓN -->
+        <div class="theory-card">
+          <h2>🔄 Regla de Modificación</h2>
+          <p>Si algún término de la propuesta \( y_p \) ya es <strong>solución de la ecuación homogénea</strong>, se
+            debe multiplicar la propuesta por \( x^s \), donde \( s \) es la <strong>multiplicidad</strong> de la raíz
+            correspondiente en la ecuación característica.</p>
+
+          <div class="theorem-box"
+            style="border-left-color: #FFCE00; background: rgba(255,206,0,0.06); border-color: rgba(255,206,0,0.2);">
+            <h4 style="color: #FFCE00;">Regla General</h4>
+            <p style="color: rgba(255,255,255,0.85);">Si \( \alpha \) (o \( \alpha \pm \beta i \)) es raíz de la
+              ecuación característica con multiplicidad \( s \), entonces la propuesta se multiplica por \( x^s \):</p>
+            <div class="math-block">\[ y_p = x^s \cdot (\text{propuesta original}) \]</div>
+          </div>
+
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>Ejemplo: \( y'' - 4y = e^{2x} \)</h4>
+              <p>La ec. característica es \( r^2 - 4 = 0 \implies r = \pm 2 \). Como \( r = 2 \) es raíz simple (\( s =
+                1 \)), se propone \( y_p = Axe^{2x} \) en vez de \( Ae^{2x} \).</p>
+            </div>
+            <div class="concept-item">
+              <h4>Ejemplo: \( y'' - 4y' + 4y = e^{2x} \)</h4>
+              <p>La ec. característica es \( (r-2)^2 = 0 \implies r = 2 \) doble (\( s = 2 \)). Se propone \( y_p = Ax^2
+                e^{2x} \).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINCIPIO DE SUPERPOSICIÓN -->
+        <div class="theory-card">
+          <h2>➕ Principio de Superposición</h2>
+          <p>Si \( g(x) \) es <strong>suma de funciones</strong> de los tipos anteriores:</p>
+          <div class="math-block">\[ g(x) = g_1(x) + g_2(x) + \cdots + g_k(x) \]</div>
+          <p>se encuentra una solución particular \( y_{p_i} \) para <em>cada</em> \( g_i(x) \) por separado, y la
+            solución particular total es:</p>
+          <div class="math-block">\[ y_p = y_{p_1} + y_{p_2} + \cdots + y_{p_k} \]</div>
+        </div>
+
+        <!-- EJEMPLO COEFICIENTES INDETERMINADOS -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Coeficientes Indeterminados</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Hallar la solución general de:</p>
+            <div class="math-block">\[ y'' - 3y' - 4y = 3e^{2x} \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Resolver la homogénea</h4>
+                <p>\( y'' - 3y' - 4y = 0 \implies r^2 - 3r - 4 = 0 \implies (r-4)(r+1) = 0 \)</p>
+                <div class="math-block">\[ y_h = c_1 e^{4x} + c_2 e^{-x} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Proponer \( y_p \)</h4>
+                <p>Como \( g(x) = 3e^{2x} \) y \( r = 2 \) <strong>no</strong> es raíz de la ec. característica,
+                  proponemos:</p>
+                <div class="math-block">\[ y_p = Ae^{2x} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Calcular derivadas y sustituir</h4>
+                <p>\( y_p' = 2Ae^{2x} \), \( y_p'' = 4Ae^{2x} \). Sustituyendo:</p>
+                <div class="math-block">\[ 4Ae^{2x} - 3(2Ae^{2x}) - 4(Ae^{2x}) = 3e^{2x} \]</div>
+                <div class="math-block">\[ (4A - 6A - 4A)e^{2x} = 3e^{2x} \implies -6A = 3 \implies A = -\frac{1}{2} \]
+                </div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Solución particular y general</h4>
+                <div class="math-block">\[ y_p = -\frac{1}{2}e^{2x} \]</div>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución General</h4>
+                  <div class="math-block">\[ \boxed{y = c_1 e^{4x} + c_2 e^{-x} - \frac{1}{2}e^{2x}} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN: VARIACIÓN DE PARÁMETROS -->
+        <!-- ========================================== -->
+        <div class="theory-card">
+          <h2>🔧 Variación de Parámetros</h2>
+          <p>Este método permite hallar una <strong>solución particular</strong> \( y_p \) de la ecuación no homogénea:
+          </p>
+          <div class="math-block">\[ y'' + P(x)y' + Q(x)y = g(x) \]</div>
+          <p>Suponiendo conocidas dos soluciones L.I. \( y_1, y_2 \) de la homogénea, se propone:</p>
+          <div class="math-block">\[ y_p = u_1(x)\,y_1(x) + u_2(x)\,y_2(x) \]</div>
+          <p>donde \( u_1 \) y \( u_2 \) se determinan por el sistema:</p>
+          <div class="math-block">\[ u_1' y_1 + u_2' y_2 = 0 \]</div>
+          <div class="math-block">\[ u_1' y_1' + u_2' y_2' = g(x) \]</div>
+          <p>Resolviendo con el Wronskiano \( W = y_1 y_2' - y_2 y_1' \):</p>
+          <div class="theorem-box"
+            style="border-left-color: #FFCE00; background: rgba(255,206,0,0.06); border-color: rgba(255,206,0,0.2);">
+            <h4 style="color: #FFCE00;">Fórmulas de Variación de Parámetros</h4>
+            <div class="math-block">\[ u_1' = -\frac{y_2\, g(x)}{W}, \qquad u_2' = \frac{y_1\, g(x)}{W} \]</div>
+            <div class="math-block">\[ y_p = -y_1 \int \frac{y_2\, g(x)}{W}\,dx + y_2 \int \frac{y_1\, g(x)}{W}\,dx \]
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO VARIACIÓN DE PARÁMETROS -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Variación de Parámetros</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Hallar la solución general de:</p>
+            <div class="math-block">\[ y'' + y = \sec x \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Resolver la homogénea</h4>
+                <p>\( y'' + y = 0 \implies r^2 + 1 = 0 \implies r = \pm i \).</p>
+                <div class="math-block">\[ y_h = c_1 \cos x + c_2 \sin x \]</div>
+                <p>Entonces \( y_1 = \cos x \), \( y_2 = \sin x \).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Calcular el Wronskiano</h4>
+                <div class="math-block">\[ W = \begin{vmatrix} \cos x & \sin x \\ -\sin x & \cos x \end{vmatrix} =
+                  \cos^2 x + \sin^2 x = 1 \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Aplicar las fórmulas con \( g(x) = \sec x \)</h4>
+                <div class="math-block">\[ u_1' = -\sin x \cdot \sec x = -\tan x \implies u_1 = \ln|\cos x| \]</div>
+                <div class="math-block">\[ u_2' = \cos x \cdot \sec x = 1 \implies u_2 = x \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Solución particular y general</h4>
+                <div class="math-block">\[ y_p = \cos x \,\ln|\cos x| + x \sin x \]</div>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución General</h4>
+                  <div class="math-block">\[ \boxed{y = c_1\cos x + c_2\sin x + \cos x\,\ln|\cos x| + x\sin x} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 3: ECUACIÓN DE CAUCHY-EULER -->
+        <!-- ========================================== -->
+        <div class="theory-card">
+          <h2>🌀 Ecuación de Cauchy-Euler</h2>
+          <p>La <strong>ecuación de Cauchy-Euler</strong> (o ecuación equidimensional) tiene la forma:</p>
+          <div class="math-block">\[ a x^2 y'' + b x y' + c y = 0 \]</div>
+          <p>Los coeficientes son potencias de \( x \) que coinciden con el orden de la derivada. Se resuelve
+            proponiendo \( y = x^m \), lo que produce la <strong>ecuación auxiliar</strong>:</p>
+          <div class="math-block">\[ am(m-1) + bm + c = 0 \quad \Longleftrightarrow \quad am^2 + (b-a)m + c = 0 \]</div>
+
+          <div class="classification-grid">
+            <div class="class-item">
+              <h4>Caso 1: Raíces reales distintas</h4>
+              <p>\( m_1 \ne m_2 \):</p>
+              <div class="math-block">\[ y = c_1 x^{m_1} + c_2 x^{m_2} \]</div>
+            </div>
+            <div class="class-item">
+              <h4>Caso 2: Raíz real repetida</h4>
+              <p>\( m_1 = m_2 = m \):</p>
+              <div class="math-block">\[ y = (c_1 + c_2 \ln x)\, x^m \]</div>
+            </div>
+            <div class="class-item">
+              <h4>Caso 3: Raíces complejas</h4>
+              <p>\( m = \alpha \pm \beta i \):</p>
+              <div class="math-block">\[ y = x^{\alpha}\big[c_1 \cos(\beta \ln x) + c_2 \sin(\beta \ln x)\big] \]</div>
+            </div>
+          </div>
+
+          <div class="theorem-box"
+            style="border-left-color: #a78bfa; background: rgba(167,139,250,0.06); border-color: rgba(167,139,250,0.2);">
+            <h4 style="color: #a78bfa;">💡 Sustitución alternativa</h4>
+            <p>Con el cambio \( t = \ln x \) (es decir, \( x = e^t \)), la ecuación de Cauchy-Euler se transforma en una
+              ecuación con <em>coeficientes constantes</em> en la variable \( t \).</p>
+          </div>
+        </div>
+
+        <!-- EJEMPLO CAUCHY-EULER -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Ecuación de Cauchy-Euler</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Resolver:</p>
+            <div class="math-block">\[ x^2 y'' - 3xy' + 4y = 0, \quad x > 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Ecuación auxiliar</h4>
+                <p>Con \( a=1, b=-3, c=4 \):</p>
+                <div class="math-block">\[ m(m-1) - 3m + 4 = 0 \implies m^2 - 4m + 4 = 0 \]</div>
+                <div class="math-block">\[ (m-2)^2 = 0 \implies m = 2 \text{ (doble)} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Solución general (raíz repetida)</h4>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y = (c_1 + c_2 \ln x)\, x^2} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EJEMPLO CAUCHY-EULER RAICES COMPLEJAS -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo: Cauchy-Euler con Raíces Complejas</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <div class="math-block">\[ x^2 y'' + xy' + y = 0, \quad x > 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Ecuación auxiliar</h4>
+                <p>Con \( a=1, b=1, c=1 \):</p>
+                <div class="math-block">\[ m(m-1) + m + 1 = 0 \implies m^2 + 1 = 0 \implies m = \pm i \]</div>
+                <p>Entonces \( \alpha = 0 \), \( \beta = 1 \).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Solución general</h4>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y = c_1 \cos(\ln x) + c_2 \sin(\ln x)} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMEN COMPARATIVO -->
+        <div class="theory-card">
+          <h2>📋 Resumen Comparativo de Métodos</h2>
+          <div class="laplace-table-wrap">
+            <table class="laplace-table">
+              <thead>
+                <tr>
+                  <th>Método</th>
+                  <th>Se aplica a</th>
+                  <th>Idea clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ec. Característica</strong></td>
+                  <td>\( ay'' + by' + cy = 0 \) (coef. constantes)</td>
+                  <td>Proponer \( y = e^{rx} \), resolver polinomio en \( r \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Coeficientes Indeterminados</strong></td>
+                  <td>\( ay'' + by' + cy = g(x) \) con \( g(x) \) polinomio, exponencial, seno/coseno</td>
+                  <td>Proponer forma de \( y_p \) según \( g(x) \), determinar coeficientes</td>
+                </tr>
+                <tr>
+                  <td><strong>Variación de Parámetros</strong></td>
+                  <td>\( y'' + Py' + Qy = g(x) \) (no homogénea, cualquier \( g(x) \))</td>
+                  <td>Buscar \( y_p = u_1 y_1 + u_2 y_2 \) con \( u_i \) funciones</td>
+                </tr>
+                <tr>
+                  <td><strong>Cauchy-Euler</strong></td>
+                  <td>\( ax^2y'' + bxy' + cy = 0 \)</td>
+                  <td>Proponer \( y = x^m \), resolver polinomio en \( m \)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB: EDO ESCALAR (Unified) -->
+    <section id="tab-campo" class="tab-content">
+      <div class="canvas-layout">
+        <div class="controls-panel glass-panel">
+          <h3>🧭 EDO Escalar</h3>
+          <div class="control-group">
+            <label>Ecuación: dy/dx =</label>
+            <input type="text" id="eq-input-campo" class="eq-input" value="x + y" placeholder="Ej: x*y, sin(x), x^2-y">
+            <div id="eq-preview-campo" class="eq-preview"></div>
+          </div>
+          <div class="control-group">
+            <label>Ecuación predefinida:</label>
+            <select id="preset-campo" class="styled-select">
+              <option value="x + y">dy/dx = x + y</option>
+              <option value="x*x - y">dy/dx = x² − y</option>
+              <option value="sin(x)*cos(y)">dy/dx = sin(x)·cos(y)</option>
+              <option value="y*(1-y)">dy/dx = y(1−y) (Logística)</option>
+              <option value="-y/x">dy/dx = −y/x (Homogénea)</option>
+              <option value="x*y">dy/dx = x·y</option>
+              <option value="y*y - x">dy/dx = y² − x</option>
+              <option value="-x/y">dy/dx = −x/y (Círculos)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Densidad: <span id="density-val">20</span></label>
+            <input type="range" id="density-slider" min="8" max="40" value="20">
+          </div>
+          <div class="control-group">
+            <label>Longitud de segmento: <span id="seg-len-val">0.8</span></label>
+            <input type="range" id="seg-len-slider" min="3" max="15" value="8" step="1">
+          </div>
+          <div class="control-group range-group">
+            <label>Rango X:</label>
+            <input type="number" id="xmin-campo" class="range-input" value="-5" step="1">
+            <span>a</span>
+            <input type="number" id="xmax-campo" class="range-input" value="5" step="1">
+          </div>
+          <div class="control-group range-group">
+            <label>Rango Y:</label>
+            <input type="number" id="ymin-campo" class="range-input" value="-5" step="1">
+            <span>a</span>
+            <input type="number" id="ymax-campo" class="range-input" value="5" step="1">
+          </div>
+          <hr style="border-color: rgba(200,255,1,0.15); margin: 12px 0;">
+          <div class="control-group">
+            <label>Método numérico:</label>
+            <select id="method-select" class="styled-select">
+              <option value="rk4">Runge-Kutta 4 (RK4)</option>
+              <option value="euler">Euler</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Paso h: <span id="step-val">0.05</span></label>
+            <input type="range" id="step-slider" min="1" max="20" value="5">
+          </div>
+          <div class="control-group">
+            <label>Mostrar campo de pendientes:</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="show-field-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="control-group">
+            <label>Animar trazado:</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="animate-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <h4>Condiciones Iniciales</h4>
+          <div id="ic-list" class="ic-list">
+            <div class="ic-row">
+              <input type="number" class="ic-x" value="0" step="0.5">
+              <input type="number" class="ic-y" value="1" step="0.5">
+              <button class="btn-remove-ic" title="Eliminar">✕</button>
+            </div>
+          </div>
+          <button id="btn-add-ic" class="btn-secondary btn-small">+ Agregar condición</button>
+          <button id="btn-draw-field" class="btn-primary">🔄 Dibujar Campo</button>
+          <button id="btn-solve" class="btn-primary" style="background: linear-gradient(135deg, #FFCE00, #FF7900);">▶
+            Resolver Curvas</button>
+          <button id="btn-clear-curves" class="btn-secondary">🗑️ Limpiar Todo</button>
+          <p class="hint">💡 Haz clic en el canvas para trazar curvas solución desde ese punto.</p>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="canvas-campo"></canvas>
+          <div id="coords-campo" class="coords-display">x: 0.00, y: 0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SISTEMAS DE EDOs -->
+    <section id="tab-sistemas" class="tab-content">
+      <div class="canvas-layout">
+        <div class="controls-panel glass-panel">
+          <h3>🔄 Sistemas de EDOs</h3>
+          <div class="control-group system-eq-group">
+            <label>dx/dt =</label>
+            <input type="text" id="sys-eq-dx" class="eq-input" value="y" placeholder="Ej: y, x*(1-y)">
+          </div>
+          <div class="control-group system-eq-group">
+            <label>dy/dt =</label>
+            <input type="text" id="sys-eq-dy" class="eq-input" value="-x" placeholder="Ej: -x, -y*(1-x)">
+          </div>
+          <div id="sys-eq-preview" class="eq-preview" style="margin-bottom: 10px;"></div>
+          <div class="control-group">
+            <label>Sistema predefinido:</label>
+            <select id="preset-sistema" class="styled-select">
+              <option value="y|-x">Oscilador Armónico</option>
+              <option value="y|-x - 0.5*y">Oscilador Amortiguado</option>
+              <option value="x*(1 - y)|-y*(1 - x)">Lotka-Volterra</option>
+              <option value="x - y|x + y">Espiral Inestable</option>
+              <option value="x|-y">Silla de Montar</option>
+              <option value="-2*x + y|-x - 2*y">Nodo Estable</option>
+              <option value="y - x*(x*x + y*y)|(-x) - y*(x*x + y*y)">Ciclo Límite</option>
+              <option value="-y + x*(1 - x*x - y*y)|x + y*(1 - x*x - y*y)">Van der Pol</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Densidad: <span id="sys-density-val">16</span></label>
+            <input type="range" id="sys-density-slider" min="6" max="30" value="16">
+          </div>
+          <div class="control-group range-group">
+            <label>Rango X:</label>
+            <input type="number" id="xmin-sys" class="range-input" value="-5" step="1">
+            <span>a</span>
+            <input type="number" id="xmax-sys" class="range-input" value="5" step="1">
+          </div>
+          <div class="control-group range-group">
+            <label>Rango Y:</label>
+            <input type="number" id="ymin-sys" class="range-input" value="-5" step="1">
+            <span>a</span>
+            <input type="number" id="ymax-sys" class="range-input" value="5" step="1">
+          </div>
+          <button id="btn-draw-system" class="btn-primary">🔄 Dibujar Campo Vectorial</button>
+          <button id="btn-clear-system" class="btn-secondary">🗑️ Limpiar Trayectorias</button>
+          <p class="hint">💡 Haz clic en el canvas para trazar trayectorias desde ese punto.</p>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="canvas-sistemas"></canvas>
+          <div id="coords-sistemas" class="coords-display">x: 0.00, y: 0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: APLICACIONES -->
+    <section id="tab-aplicaciones" class="tab-content">
+      <div class="apps-header">
+        <h2>⚙️ Fenómenos Modelados por EDOs</h2>
+        <p>Explora cómo las ecuaciones diferenciales ordinarias modelan fenómenos reales en física e ingeniería. Ajusta
+          los parámetros y observa cómo cambia la solución.</p>
+      </div>
+      <div class="apps-grid" id="apps-grid">
+        <!-- Cards are generated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB: APPS SISTEMAS -->
+    <section id="tab-apps-sistemas" class="tab-content">
+      <div class="apps-header">
+        <h2>🔬 Sistemas de EDOs en la Vida Real</h2>
+        <p>Fenómenos que requieren dos o más variables acopladas. Visualiza el retrato de fase (x vs y) y la evolución
+          temporal de cada variable. Ajusta los parámetros y observa cómo cambia la dinámica.</p>
+      </div>
+      <div class="apps-grid" id="sys-apps-grid">
+        <!-- System cards generated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB: GALERÍA -->
+    <!-- TAB: TRANSFORMADA DE LAPLACE -->
+    <section id="tab-laplace" class="tab-content">
+      <div class="theory-container" id="laplace-content">
+
+        <!-- 1. DEFINICIÓN -->
+        <div class="theory-card">
+          <h2>🔁 ¿Qué es la Transformada de Laplace?</h2>
+          <p>La <strong>Transformada de Laplace</strong> es una herramienta matemática que convierte una función del
+            <em>dominio del tiempo</em> \( f(t) \) en una función del <em>dominio complejo</em> \( F(s) \). Es
+            especialmente útil para resolver ecuaciones diferenciales con condiciones iniciales, ya que transforma
+            derivadas en operaciones algebraicas.
+          </p>
+          <div class="math-block">\[ \mathcal{L}\{f(t)\} = F(s) = \int_0^{\infty} e^{-st} f(t)\, dt \]</div>
+          <p>Donde \( s \) es una variable compleja \( s = \sigma + j\omega \) y la integral converge para \(
+            \text{Re}(s) > \sigma_0 \) (abscisa de convergencia).</p>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>🔹 Idea Intuitiva</h4>
+              <p>La Transformada de Laplace "traduce" una EDO del dominio temporal a una ecuación algebraica en \(s\),
+                la resuelve, y luego "des-traduce" con la inversa.</p>
+            </div>
+            <div class="concept-item">
+              <h4>🔹 ¿Por qué es útil?</h4>
+              <p>Permite resolver EDOs lineales con condiciones iniciales de forma directa, sin necesidad de hallar
+                primero la solución general y luego las constantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. EXISTENCIA Y CONVERGENCIA -->
+        <div class="theory-card">
+          <h2>📐 Condiciones de Existencia</h2>
+          <p>La integral \( \int_0^\infty e^{-st}f(t)\,dt \) converge si \( f(t) \) satisface:</p>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>1. Continua a trozos</h4>
+              <p>\( f(t) \) es continua a trozos en todo intervalo finito \([0, T]\).</p>
+            </div>
+            <div class="concept-item">
+              <h4>2. Orden exponencial</h4>
+              <p>Existen constantes \( M, \alpha, T \) tales que \( |f(t)| \le M e^{\alpha t} \) para todo \( t > T \).
+                Entonces \( F(s) \) converge para \( \text{Re}(s) > \alpha \).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PROPIEDADES -->
+        <div class="theory-card">
+          <h2>⚡ Propiedades Fundamentales</h2>
+          <p>Estas propiedades hacen de la Transformada de Laplace una herramienta poderosa para resolver EDOs:</p>
+          <div class="laplace-table-wrap">
+            <table class="laplace-table">
+              <thead>
+                <tr>
+                  <th>Propiedad</th>
+                  <th>Dominio Temporal</th>
+                  <th>Dominio de \(s\)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Linealidad</strong></td>
+                  <td>\( af(t) + bg(t) \)</td>
+                  <td>\( aF(s) + bG(s) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Primera derivada</strong></td>
+                  <td>\( f'(t) \)</td>
+                  <td>\( sF(s) - f(0) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Segunda derivada</strong></td>
+                  <td>\( f''(t) \)</td>
+                  <td>\( s^2F(s) - sf(0) - f'(0) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Derivada n-ésima</strong></td>
+                  <td>\( f^{(n)}(t) \)</td>
+                  <td>\( s^nF(s) - \sum_{k=0}^{n-1} s^{n-1-k}f^{(k)}(0) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Desplazamiento en \(s\)</strong></td>
+                  <td>\( e^{at}f(t) \)</td>
+                  <td>\( F(s - a) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Desplazamiento en \(t\)</strong></td>
+                  <td>\( f(t-a)\,u(t-a) \)</td>
+                  <td>\( e^{-as}F(s) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Escalamiento</strong></td>
+                  <td>\( f(at) \), \( a>0 \)</td>
+                  <td>\( \tfrac{1}{a}F\!\left(\tfrac{s}{a}\right) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Multiplicación por \(t^n\)</strong></td>
+                  <td>\( t^n f(t) \)</td>
+                  <td>\( (-1)^n F^{(n)}(s) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Integral</strong></td>
+                  <td>\( \int_0^t f(\tau)\,d\tau \)</td>
+                  <td>\( \frac{F(s)}{s} \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Convolución</strong></td>
+                  <td>\( (f * g)(t) = \int_0^t f(\tau)g(t-\tau)\,d\tau \)</td>
+                  <td>\( F(s)\cdot G(s) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Valor inicial</strong></td>
+                  <td>\( \lim_{t\to 0^+} f(t) \)</td>
+                  <td>\( \lim_{s\to\infty} sF(s) \)</td>
+                </tr>
+                <tr>
+                  <td><strong>Valor final</strong></td>
+                  <td>\( \lim_{t\to\infty} f(t) \)</td>
+                  <td>\( \lim_{s\to 0} sF(s) \)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. TABLA DE TRANSFORMADAS COMUNES -->
+        <div class="theory-card">
+          <h2>📋 Tabla de Transformadas Comunes</h2>
+          <p>Estas son las transformadas más utilizadas en la práctica:</p>
+          <div class="laplace-table-wrap">
+            <table class="laplace-table">
+              <thead>
+                <tr>
+                  <th>\( f(t) \) — Dominio temporal</th>
+                  <th>\( F(s) = \mathcal{L}\{f(t)\} \)</th>
+                  <th>Condición</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>\( 1 \)</td>
+                  <td>\( \dfrac{1}{s} \)</td>
+                  <td>\( s > 0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( t \)</td>
+                  <td>\( \dfrac{1}{s^2} \)</td>
+                  <td>\( s > 0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( t^n \)</td>
+                  <td>\( \dfrac{n!}{s^{n+1}} \)</td>
+                  <td>\( s > 0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( e^{at} \)</td>
+                  <td>\( \dfrac{1}{s - a} \)</td>
+                  <td>\( s > a \)</td>
+                </tr>
+                <tr>
+                  <td>\( t^n e^{at} \)</td>
+                  <td>\( \dfrac{n!}{(s-a)^{n+1}} \)</td>
+                  <td>\( s > a \)</td>
+                </tr>
+                <tr>
+                  <td>\( \sin(\omega t) \)</td>
+                  <td>\( \dfrac{\omega}{s^2 + \omega^2} \)</td>
+                  <td>\( s > 0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( \cos(\omega t) \)</td>
+                  <td>\( \dfrac{s}{s^2 + \omega^2} \)</td>
+                  <td>\( s > 0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( e^{at}\sin(\omega t) \)</td>
+                  <td>\( \dfrac{\omega}{(s-a)^2 + \omega^2} \)</td>
+                  <td>\( s > a \)</td>
+                </tr>
+                <tr>
+                  <td>\( e^{at}\cos(\omega t) \)</td>
+                  <td>\( \dfrac{s-a}{(s-a)^2 + \omega^2} \)</td>
+                  <td>\( s > a \)</td>
+                </tr>
+                <tr>
+                  <td>\( \sinh(\omega t) \)</td>
+                  <td>\( \dfrac{\omega}{s^2 - \omega^2} \)</td>
+                  <td>\( s > |\omega| \)</td>
+                </tr>
+                <tr>
+                  <td>\( \cosh(\omega t) \)</td>
+                  <td>\( \dfrac{s}{s^2 - \omega^2} \)</td>
+                  <td>\( s > |\omega| \)</td>
+                </tr>
+                <tr>
+                  <td>\( u(t-a) \) (escalón)</td>
+                  <td>\( \dfrac{e^{-as}}{s} \)</td>
+                  <td>\( s > 0 \)</td>
+                </tr>
+                <tr>
+                  <td>\( \delta(t) \) (delta de Dirac)</td>
+                  <td>\( 1 \)</td>
+                  <td>todos \( s \)</td>
+                </tr>
+                <tr>
+                  <td>\( \delta(t - a) \)</td>
+                  <td>\( e^{-as} \)</td>
+                  <td>todos \( s \)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. TRANSFORMADA INVERSA -->
+        <div class="theory-card">
+          <h2>🔄 Transformada Inversa de Laplace</h2>
+          <p>La <strong>Transformada Inversa</strong> permite recuperar \( f(t) \) a partir de \( F(s) \):</p>
+          <div class="math-block">\[ f(t) = \mathcal{L}^{-1}\{F(s)\} = \frac{1}{2\pi j}\int_{\sigma - j\infty}^{\sigma +
+            j\infty} e^{st} F(s)\, ds \]</div>
+          <p>En la práctica, la inversa se calcula usando la <strong>tabla de transformadas</strong> y las siguientes
+            técnicas:</p>
+          <div class="concept-grid">
+            <div class="concept-item">
+              <h4>🔹 Fracciones Parciales</h4>
+              <p>Descomponer \( F(s) \) en fracciones simples cuyas inversas son conocidas. Es la técnica más común.</p>
+            </div>
+            <div class="concept-item">
+              <h4>🔹 Completar Cuadrados</h4>
+              <p>Reescribir \( s^2 + bs + c \) como \( (s-a)^2 + \omega^2 \) para usar desplazamiento en \(s\).</p>
+            </div>
+            <div class="concept-item">
+              <h4>🔹 Teorema de Convolución</h4>
+              <p>Si \( F(s) = F_1(s)\cdot F_2(s) \), entonces \( f(t) = \int_0^t f_1(\tau)f_2(t-\tau)\,d\tau \).</p>
+            </div>
+            <div class="concept-item">
+              <h4>🔹 Linealidad de la Inversa</h4>
+              <p>\( \mathcal{L}^{-1}\{aF + bG\} = a\mathcal{L}^{-1}\{F\} + b\mathcal{L}^{-1}\{G\} \).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. MÉTODO PARA RESOLVER EDOs -->
+        <div class="theory-card">
+          <h2>🎯 Método para Resolver EDOs con Laplace</h2>
+          <p>El procedimiento general sigue tres pasos:</p>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Aplicar \(\mathcal{L}\) a ambos lados</h4>
+                <p>Transformar cada término de la EDO usando las propiedades de derivadas. Las condiciones iniciales se
+                  incorporan automáticamente.</p>
+                <div class="math-block">\[ \mathcal{L}\{y'' + ay' + by\} = \mathcal{L}\{g(t)\} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Resolver para \( Y(s) \)</h4>
+                <p>Despejar \( Y(s) = \mathcal{L}\{y(t)\} \) como una función racional de \( s \). Agrupar y
+                  simplificar.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Hallar \( y(t) = \mathcal{L}^{-1}\{Y(s)\} \)</h4>
+                <p>Descomponer \( Y(s) \) en fracciones parciales y aplicar la tabla de inversas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. EJEMPLO 1: EDO DE PRIMER ORDEN -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo 1: EDO de Primer Orden</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Resolver con condición inicial:</p>
+            <div class="math-block">\[ y' + 3y = 6, \quad y(0) = 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Aplicar Laplace</h4>
+                <div class="math-block">\[ \mathcal{L}\{y'\} + 3\mathcal{L}\{y\} = \mathcal{L}\{6\} \]</div>
+                <div class="math-block">\[ sY(s) - y(0) + 3Y(s) = \frac{6}{s} \]</div>
+                <div class="math-block">\[ sY(s) + 3Y(s) = \frac{6}{s} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Despejar \( Y(s) \)</h4>
+                <div class="math-block">\[ Y(s)(s + 3) = \frac{6}{s} \implies Y(s) = \frac{6}{s(s+3)} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Fracciones parciales</h4>
+                <div class="math-block">\[ \frac{6}{s(s+3)} = \frac{A}{s} + \frac{B}{s+3} \]</div>
+                <p>Multiplicando por \( s(s+3) \): \( 6 = A(s+3) + Bs \).</p>
+                <p>Con \( s=0 \): \( A=2 \). Con \( s=-3 \): \( B=-2 \).</p>
+                <div class="math-block">\[ Y(s) = \frac{2}{s} - \frac{2}{s+3} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Transformada inversa</h4>
+                <div class="math-block">\[ y(t) = 2 - 2e^{-3t} \]</div>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y(t) = 2(1 - e^{-3t})} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. EJEMPLO 2: EDO DE SEGUNDO ORDEN -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo 2: EDO de Segundo Orden</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Resolver la ecuación del oscilador armónico:</p>
+            <div class="math-block">\[ y'' + 4y = 0, \quad y(0) = 1, \quad y'(0) = 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Aplicar Laplace</h4>
+                <div class="math-block">\[ s^2Y(s) - sy(0) - y'(0) + 4Y(s) = 0 \]</div>
+                <div class="math-block">\[ s^2Y(s) - s + 4Y(s) = 0 \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Despejar \( Y(s) \)</h4>
+                <div class="math-block">\[ Y(s)(s^2 + 4) = s \implies Y(s) = \frac{s}{s^2 + 4} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Identificar en la tabla</h4>
+                <p>Reconocemos que \( \frac{s}{s^2 + \omega^2} \) corresponde a \( \cos(\omega t) \) con \( \omega = 2
+                  \).</p>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y(t) = \cos(2t)} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. EJEMPLO 3: EDO CON FORZAMIENTO -->
+        <div class="theory-card">
+          <h2>📝 Ejemplo 3: EDO con Forzamiento Externo</h2>
+          <div class="theorem-box"
+            style="border-left-color: #10b981; background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25);">
+            <h4 style="color:#10b981;">Problema</h4>
+            <p>Resolver:</p>
+            <div class="math-block">\[ y'' + 2y' + y = e^{-t}, \quad y(0) = 0, \quad y'(0) = 0 \]</div>
+          </div>
+          <div class="step-by-step">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Aplicar Laplace</h4>
+                <div class="math-block">\[ s^2Y - 0 - 0 + 2(sY - 0) + Y = \frac{1}{s+1} \]</div>
+                <div class="math-block">\[ Y(s^2 + 2s + 1) = \frac{1}{s+1} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Despejar \( Y(s) \)</h4>
+                <p>Notar que \( s^2 + 2s + 1 = (s+1)^2 \):</p>
+                <div class="math-block">\[ Y(s) = \frac{1}{(s+1)^3} \]</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Transformada inversa</h4>
+                <p>Usando \( \mathcal{L}^{-1}\left\{\frac{n!}{(s-a)^{n+1}}\right\} = t^n e^{at} \), con \( n=2 \), \(
+                  a=-1 \):</p>
+                <div class="theorem-box"
+                  style="border-left-color: #C8FF01; background: rgba(200,255,1,0.06); border-color: rgba(200,255,1,0.2);">
+                  <h4 style="color: #C8FF01;">✅ Solución</h4>
+                  <div class="math-block">\[ \boxed{y(t) = \frac{t^2}{2}\, e^{-t}} \]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. FUNCIÓN ESCALÓN Y DELTA DE DIRAC -->
+        <div class="theory-card">
+          <h2>📊 Funciones Especiales</h2>
+          <div class="classification-grid">
+            <div class="class-item">
+              <h4>Escalón Unitario \( u(t-a) \)</h4>
+              <div class="math-block">\[ u(t-a) = \begin{cases} 0 & t < a \\ 1 & t \ge a \end{cases} \]</div>
+                  <div class="math-block">\[ \mathcal{L}\{u(t-a)\} = \frac{e^{-as}}{s} \]</div>
+                  <p>Modela señales que se "encienden" en \( t = a \). Combinada con desplazamiento en \( t \):</p>
+                  <div class="math-block">\[ \mathcal{L}\{f(t-a)\,u(t-a)\} = e^{-as}F(s) \]</div>
+              </div>
+              <div class="class-item">
+                <h4>Delta de Dirac \( \delta(t-a) \)</h4>
+                <div class="math-block">\[ \int_{-\infty}^{\infty} f(t)\,\delta(t-a)\,dt = f(a) \]</div>
+                <div class="math-block">\[ \mathcal{L}\{\delta(t-a)\} = e^{-as} \]</div>
+                <p>Modela un impulso instantáneo en \( t = a \). El caso \( a=0 \) da \( \mathcal{L}\{\delta(t)\} = 1
+                  \).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. FRACCIONES PARCIALES DETALLADO -->
+          <div class="theory-card">
+            <h2>🧮 Descomposición en Fracciones Parciales</h2>
+            <p>Cuando \( Y(s) \) es racional, la descomposición depende del tipo de factores del denominador:</p>
+            <div class="classification-grid">
+              <div class="class-item">
+                <h4>Factores lineales simples</h4>
+                <div class="math-block">\[ \frac{P(s)}{(s-a)(s-b)} = \frac{A}{s-a} + \frac{B}{s-b} \]</div>
+              </div>
+              <div class="class-item">
+                <h4>Factores lineales repetidos</h4>
+                <div class="math-block">\[ \frac{P(s)}{(s-a)^3} = \frac{A}{s-a} + \frac{B}{(s-a)^2} + \frac{C}{(s-a)^3}
+                  \]</div>
+              </div>
+              <div class="class-item">
+                <h4>Factores cuadráticos irreducibles</h4>
+                <div class="math-block">\[ \frac{P(s)}{s^2 + \beta s + \gamma} = \frac{As + B}{s^2 + \beta s + \gamma}
+                  \]</div>
+                <p>Se completa cuadrados para obtener \( (s-a)^2 + \omega^2 \).</p>
+              </div>
+              <div class="class-item">
+                <h4>Método de cubrimiento (Heaviside)</h4>
+                <p>Para factores lineales simples: cubrir \( (s-a) \) y evaluar el resto en \( s = a \) para obtener el
+                  coeficiente.</p>
+                <div class="math-block">\[ A = \left. \frac{P(s)}{Q(s)/(s-a)} \right|_{s=a} \]</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. DIAGRAMA DEL FLUJO -->
+          <div class="theory-card">
+            <h2>🗺️ Diagrama del Proceso</h2>
+            <p>El siguiente diagrama resume el flujo completo para resolver una EDO usando la Transformada de Laplace:
+            </p>
+            <div class="laplace-flow">
+              <div class="flow-step">
+                <div class="flow-icon">📐</div>
+                <div class="flow-label">EDO + CI<br><small>\(ay'' + by' + cy = g(t)\)</small></div>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step active">
+                <div class="flow-icon">🔁</div>
+                <div class="flow-label">Aplicar \(\mathcal{L}\)<br><small>Usar propiedades de derivadas</small></div>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <div class="flow-icon">🧮</div>
+                <div class="flow-label">Ec. Algebraica<br><small>Despejar \(Y(s)\)</small></div>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <div class="flow-icon">📊</div>
+                <div class="flow-label">Fracciones parciales<br><small>Descomponer \(Y(s)\)</small></div>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step" style="border-color: #C8FF01;">
+                <div class="flow-icon">✅</div>
+                <div class="flow-label">Invertir \(\mathcal{L}^{-1}\)<br><small>Obtener \(y(t)\)</small></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </section>
+  </main>
+
+  <footer id="app-footer">
+    <p>EDO Visualizer — Herramienta Educativa para Ecuaciones Diferenciales Ordinarias</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
